@@ -1,0 +1,2 @@
+'use client';
+export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) { return <main className="mx-auto max-w-md px-6 py-24 text-center"><h1 className="text-2xl font-bold">This page could not be shown</h1><p className="mt-2 text-ink-2">Your saved data is safe. Try again, and tell your administrator if it keeps happening{error.digest ? ` (code ${error.digest})` : ''}.</p><button type="button" className="btn btn-primary mt-6" onClick={reset}>Try again</button></main>; }

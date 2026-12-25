@@ -1,0 +1,3 @@
+{ "name": "SHIKHA FIXIT Operations", "short_name": "SHIKHA FIXIT", "description": "Construction and facility maintenance operations", "id": "/", "start_url": "/dashboard", "scope": "/", "display": "standalone", "background_color": "#111113", "theme_color": "#111113",
+  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }],
+  "shortcuts": [{ "name": "Check in / out", "url": "/attendance" }, { "name": "My tasks", "url": "/tasks" }, { "name": "Log complaint", "url": "/e/tickets/new" }] }
