@@ -1,5 +1,5 @@
 import { route, json } from '@/server/http';
-import { col, getDb, hasDb, withTx } from '@/server/db';
+import { col, DEMO, getDb, hasDb, withTx } from '@/server/db';
 import { loadSettings, SYSTEM } from '@/server/ctx';
 import { AppError } from '@/server/errors';
 import { getCtx, signIn } from '@/server/auth';
@@ -8,10 +8,11 @@ import { SEED_STAGES, runSeed } from '@/server/seed';
 import { DEFAULT_SETTINGS } from '@/config/defaults';
 
 export const maxDuration = 300;
-export const GET = route(async () => (hasDb() ? { db: true, needed: !(await col(await getDb(), 'settings').findOne({ _id: 'setup' })) } : { db: false, needed: false }));
+export const GET = route(async () => (hasDb() ? { db: true, needed: !DEMO && !(await col(await getDb(), 'settings').findOne({ _id: 'setup' })) } : { db: false, needed: false }));
 
 export const POST = route(async (req) => {
   const b = await json(req);
+  if (DEMO) throw new AppError(403, 'Setup is not available in demo mode.');
   if (b.step === 'admin') {
     const db = await getDb();
     if (process.env.SETUP_KEY && b.setupKey !== process.env.SETUP_KEY) throw new AppError(403, 'The setup key is not correct.', { setupKey: 'Not correct' });

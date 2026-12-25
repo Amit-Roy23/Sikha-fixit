@@ -1,5 +1,5 @@
 // End-to-end test over HTTP. Needs a running server connected to an EMPTY test database:
-//   MONGODB_URI=... npm run build && ALLOW_HTTP=1 MONGODB_URI=... npm start   then   BASE=http://localhost:3000 npm test
+//   MONGODB_URI=... npm run build && DEMO_MODE=off ALLOW_HTTP=1 MONGODB_URI=... npm start   then   BASE=http://localhost:3000 npm test
 const BASE = process.env.BASE ?? 'http://localhost:3000', PASS = 'Demo@1234', ADMIN = { email: 'admin@example.com', password: 'Passw0rd!' };
 let ok = 0; const bad = [], jar = {};
 const check = (name, cond, extra) => { if (cond) ok++; else { bad.push(name); console.log('  FAIL', name, extra === undefined ? '' : JSON.stringify(extra).slice(0, 400)); } };

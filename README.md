@@ -4,16 +4,23 @@ One platform for construction projects and facility maintenance (regular jobs an
 
 Built with Next.js, React, TypeScript, Tailwind CSS and MongoDB.
 
+## Demo mode
+
+Demo mode is **on by default**. The login page lists the 14 roles and signs in with one click, without a password. The first visit loads sample data into a separate database, named like your database with `_demo` at the end.
+
+Anyone with the link can use the demo, so never enter real data in it. For the final setup, add `DEMO_MODE=off` in Vercel and redeploy. The app then uses the real, empty database and asks for the first account on `/setup`. Delete the `_demo` database in Atlas when you no longer need it.
+
 ## Deploy on Vercel
 
 1. **MongoDB Atlas**: create a cluster and a database user. Under *Network Access*, allow `0.0.0.0/0` (Vercel has no fixed addresses). Copy the connection string and add a database name, for example `…mongodb.net/shikha_fixit`.
 2. **Vercel**: import this repository. No build settings are needed.
 3. In *Settings → Environment Variables* add `MONGODB_URI`. The build also works without it; the app then shows the setup steps.
-4. Deploy (or redeploy after adding the variable) and open `/setup` **straight away**. The first person to complete it becomes the Super Admin. To protect the page, set `SETUP_KEY` before you deploy.
+4. Deploy (or redeploy after adding the variable). For real use, set `DEMO_MODE=off` and open `/setup` **straight away**. The first person to complete it becomes the Super Admin. To protect the page, set `SETUP_KEY` before you deploy.
 
 | Variable | Needed | Use |
 |---|---|---|
 | `MONGODB_URI` | yes | Connection string. A replica set is required for transactions; every Atlas cluster is one. |
+| `DEMO_MODE` | for real use | `off` ends the demo |
 | `MONGODB_DB` | no | Database name, if it is not in the connection string |
 | `AUTH_SECRET` | no | Signs login sessions. Without it, a random secret is created and kept in the database. |
 | `SETUP_KEY` | no | Asked for on `/setup` |
@@ -44,7 +51,7 @@ The end-to-end test needs a running server with an **empty** database. It create
 ```bash
 npm run typecheck
 npm run build
-ALLOW_HTTP=1 npm start
+DEMO_MODE=off ALLOW_HTTP=1 npm start
 BASE=http://localhost:3000 npm test
 ```
 

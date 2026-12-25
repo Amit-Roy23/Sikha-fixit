@@ -6,6 +6,8 @@ export type Rec = { _id: string; [k: string]: any };
 export const newId = () => new ObjectId().toHexString();
 
 const g = globalThis as unknown as { _mongo?: Promise<MongoClient>; _indexed?: Promise<void> };
+/** Demo mode is on until DEMO_MODE=off. It uses a separate `…_demo` database, so real data is never open to demo logins. */
+export const DEMO = process.env.DEMO_MODE?.trim().toLowerCase() !== 'off';
 export const hasDb = () => !!process.env.MONGODB_URI;
 
 async function client(): Promise<MongoClient> {
@@ -22,7 +24,7 @@ export async function getDb(): Promise<Db> {
   const c = await client();
   // The database name in the URI wins, then MONGODB_DB, then a clear default (never Atlas' "test").
   const fromUri = /^mongodb(?:\+srv)?:\/\/[^/]+\/([^?]+)/.exec(process.env.MONGODB_URI!)?.[1];
-  const db = c.db(process.env.MONGODB_DB || (fromUri ? decodeURIComponent(fromUri) : 'shikha_fixit'));
+  const db = c.db((process.env.MONGODB_DB || (fromUri ? decodeURIComponent(fromUri) : 'shikha_fixit')) + (DEMO ? '_demo' : ''));
   g._indexed ??= ensureIndexes(db).catch((e) => { g._indexed = undefined; throw e; });
   await g._indexed;
   return db;
