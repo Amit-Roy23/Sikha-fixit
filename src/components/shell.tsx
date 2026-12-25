@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Bell, ChevronDown, CloudOff, CloudUpload, Fingerprint, House, KeyRound, ListTodo, LogOut, Menu as MenuIcon, Moon, Search, Sun, TicketPlus, Wrench, X } from 'lucide-react';
+import { Bell, ChevronDown, CloudOff, CloudUpload, Fingerprint, House, KeyRound, ListTodo, LogOut, Menu as MenuIcon, Moon, Search, Sun, TicketPlus, Wrench, X, Users } from 'lucide-react';
 import { CLIENT_NAV, NAV, type NavItem } from '@/config/nav';
 import { roleLabel } from '@/config/roles';
 import type { Doc } from '@/config/types';
@@ -45,7 +45,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="no-print sticky top-0 z-30 flex h-[60px] items-center gap-2 border-b bg-surface px-3 sm:px-6">
         <button type="button" className="btn btn-ghost btn-icon lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><MenuIcon size={21} /></button>
         <GlobalSearch />
-        <div className="ml-auto flex items-center gap-1"><QueueButton /><Bells count={counts.unread ?? 0} onRead={refresh} /><UserMenu /></div>
+        <div className="ml-auto flex items-center gap-1">{app.demo && <a href="/login" className="btn btn-sm max-md:hidden">Demo: change role</a>}<QueueButton /><Bells count={counts.unread ?? 0} onRead={refresh} /><UserMenu /></div>
       </header>
       <main id="main" className="mx-auto max-w-[1440px] px-4 pt-5 pb-28 sm:px-6 lg:pb-10">{children}</main>
       <BottomNav />
@@ -93,12 +93,12 @@ export function useTheme() {
   return [t, () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('theme', n); } catch { /* private mode */ } set(n); }] as const;
 }
 function UserMenu() {
-  const { me, confirm } = useApp(), [theme, flip] = useTheme(), q = useQueue();
+  const { me, demo, confirm } = useApp(), [theme, flip] = useTheme(), q = useQueue();
   async function out() { if (q.length && !(await confirm(`${q.length} item(s) are still waiting to be sent from this device. They stay here until you sign in again with the same account.`, 'Sign out'))) return; await clearCaches().catch(() => {}); await api('auth/logout', {}).catch(() => {}); location.href = '/login'; }
   return (
     <Menu label="Account" btn="btn btn-ghost btn-icon" className="w-64" button={<span className="flex size-8 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-surface">{me.name.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}>
       <div className="border-b px-2.5 pt-1.5 pb-2.5"><p className="font-bold">{me.name}</p><p className="truncate text-[13px] text-ink-2">{me.email}</p><p className="text-[13px] text-ink-2">{roleLabel(me.role)}</p></div>
-      <div className="pt-1.5">{me.employee && <Link className={menuItem} href="/attendance"><Fingerprint size={16} />Check in / out</Link>}<Link className={menuItem} href="/account"><KeyRound size={16} />Change password</Link><button type="button" className={menuItem} onClick={flip}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light theme' : 'Dark theme'}</button><button type="button" className={menuItem} onClick={out}><LogOut size={16} />Sign out</button></div>
+      <div className="pt-1.5">{me.employee && <Link className={menuItem} href="/attendance"><Fingerprint size={16} />Check in / out</Link>}{demo ? <a className={menuItem} href="/login"><Users size={16} />Change role</a> : <Link className={menuItem} href="/account"><KeyRound size={16} />Change password</Link>}<button type="button" className={menuItem} onClick={flip}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light theme' : 'Dark theme'}</button><button type="button" className={menuItem} onClick={out}><LogOut size={16} />Sign out</button></div>
     </Menu>
   );
 }

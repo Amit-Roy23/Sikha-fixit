@@ -9,7 +9,7 @@ import { Button, Dialog } from './ui';
 
 export interface Me { id: string; name: string; email: string; role: Role; employee?: string | null; client?: string | null }
 type Verb = 'view' | 'create' | 'edit' | 'act' | 'export';
-export interface AppData { me: Me; perms: Record<string, string>; masters: Record<string, string[]>; company: Record<string, string>; }
+export interface AppData { demo: boolean; me: Me; perms: Record<string, string>; masters: Record<string, string[]>; company: Record<string, string>; }
 interface App extends AppData {
   can: (entity: string, v: Verb) => boolean; is: (...roles: Role[]) => boolean;
   fields: (e: Entity) => Field[]; toast: (text: string, kind?: 'ok' | 'bad') => void; confirm: (text: string, yes?: string) => Promise<boolean>;
