@@ -269,19 +269,21 @@ export async function buildFilter(ctx: Ctx, e: Entity, qy: ListQuery): Promise<D
   if (qy.to) and.push({ [df]: { $lte: String(qy.to).slice(0, 10) + (df === 'createdAt' || e.fields.find((f) => f.key === df)?.type === 'datetime' ? 'T23:59:59.999Z' : '') } });
   return { $and: [...and.filter((x) => Object.keys(x).length), {}] };
 }
-export async function list(ctx: Ctx, e: Entity, qy: ListQuery) {
+export async function list(ctx: Ctx, e: Entity, qy: ListQuery, tally = false) {
   require_(ctx, e, 'view');
   const filter = await buildFilter(ctx, e, qy);
   const limit = Math.min(Math.max(Number(qy.limit) || 20, 1), 5000), page = Math.max(Number(qy.page) || 1, 1);
   const vis = visibleFields(ctx.user.role, e);
   const key = qy.sort && (['no', 'status', 'createdAt', 'updatedAt'].includes(qy.sort) || vis.some((f) => f.key === qy.sort && f.type !== 'table')) ? qy.sort : 'createdAt';
   const dir = qy.dir === 'asc' ? 1 : -1;
-  const [rows, total] = await Promise.all([
+  const [rows, total, byStatus] = await Promise.all([
     c(ctx, e.key).find(filter, { projection: { history: 0 } }).sort({ [key]: dir, _id: dir }).skip((page - 1) * limit).limit(limit).toArray(),
     c(ctx, e.key).countDocuments(filter),
+    // Counts per status ignore the chosen status, so every choice shows what it would give.
+    tally ? c(ctx, e.key).aggregate([{ $match: await buildFilter(ctx, e, { ...qy, status: undefined }) }, { $group: { _id: '$status', n: { $sum: 1 } } }]).toArray() : [],
   ]);
   const shown = vis.filter((f) => f.type !== 'table');
-  return { rows: rows.map((r) => { const o = present(ctx, e, r); for (const f of vis) if (f.type === 'table') delete o[f.key]; return o; }), total, page, limit, refs: await resolveRefs(ctx, shown, rows) };
+  return { rows: rows.map((r) => { const o = present(ctx, e, r); for (const f of vis) if (f.type === 'table') delete o[f.key]; return o; }), total, page, limit, byStatus: Object.fromEntries((byStatus as Doc[]).map((x) => [x._id, x.n])), refs: await resolveRefs(ctx, shown, rows) };
 }
 export async function getDoc(ctx: Ctx, e: Entity, id: string): Promise<Rec> {
   const d = await c(ctx, e.key).findOne({ $and: [{ _id: String(id) }, await scopeFilter(ctx, e)] }, S(ctx));

@@ -1,3 +1,3 @@
-import { Boxes, ChartColumn, ClipboardCheck, Forklift, Gavel, HardHat, House, IdCard, IndianRupee, LayoutDashboard, MessagesSquare, Settings, ShieldCheck, ShoppingCart, Target, TicketCheck, type LucideIcon } from 'lucide-react';
-const I: Record<string, LucideIcon> = { Boxes, ChartColumn, ClipboardCheck, Forklift, Gavel, HardHat, House, IdCard, IndianRupee, LayoutDashboard, MessagesSquare, Settings, ShieldCheck, ShoppingCart, Target, TicketCheck };
+import { Boxes, ChartColumn, ClipboardCheck, Forklift, Gavel, HardHat, House, IdCard, IndianRupee, LayoutDashboard, MessagesSquare, Ruler, Settings, ShieldCheck, ShoppingCart, Target, TicketCheck, Wrench, type LucideIcon } from 'lucide-react';
+const I: Record<string, LucideIcon> = { Boxes, ChartColumn, ClipboardCheck, Forklift, Gavel, HardHat, House, IdCard, IndianRupee, LayoutDashboard, MessagesSquare, Ruler, Settings, ShieldCheck, ShoppingCart, Target, TicketCheck, Wrench };
 export const Icon = ({ name, size = 18 }: { name: string; size?: number }) => { const X = I[name] ?? House; return <X size={size} strokeWidth={1.8} aria-hidden />; };

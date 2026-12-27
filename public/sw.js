@@ -1,5 +1,5 @@
 // Offline shell: static assets are cached for good, pages and API reads fall back to the last copy.
-const STATIC = 'sf-static-v1', DATA = 'sf-data-v1';
+const STATIC = 'sf-static-v2', DATA = 'sf-data-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (![STATIC, DATA].includes(k)) await caches.delete(k); await self.clients.claim(); })()));
 const trim = async (name, max) => { const c = await caches.open(name), k = await c.keys(); for (const r of k.slice(0, Math.max(0, k.length - max))) await c.delete(r); };

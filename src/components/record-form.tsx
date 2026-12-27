@@ -9,7 +9,7 @@ import { today } from '@/lib/format';
 import { defaultsFor, validate, type Errors } from '@/lib/validate';
 import { useApp } from './app-context';
 import { FormField, type Choice } from './fields';
-import { Button, Card, ErrorNote, PageHead } from './ui';
+import { Button, ErrorNote, PageHead, cx } from './ui';
 import { FieldValue, blank, isNum } from './value';
 
 /** Dates that are almost always today when a record is created. */
@@ -89,10 +89,10 @@ export function RecordForm({ e, doc, prefill = {} }: { e: Entity; doc?: Doc; pre
       <div className="space-y-4">
         {groupSections(fields).map(([name, fs]) => {
           const show = fs.filter((f) => !f.readOnly || !blank(shown[f.key])); if (!show.some((f) => !f.readOnly) && !doc && !show.length) return null; if (!show.some((f) => !f.readOnly) && !show.some((f) => isNum(f) && shown[f.key] !== v[f.key])) return null;
-          return <Card key={name} title={name || (groupSections(fields).length > 1 ? 'More details' : 'Details')}><div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">{show.map((f) => (f.readOnly ? (f.type === 'table' || (!isNum(f) && !doc) ? null : <div key={f.key} className="min-w-0"><span className="mb-1 block font-semibold text-ink-2">{f.label}</span><span className="flex min-h-[38px] items-center"><FieldValue f={f} v={shown[f.key]} compact /></span></div>) : <FormField key={f.key} f={f} value={f.type === 'table' ? shown[f.key] : v[f.key]} doc={v} errors={errors} onChange={(x, c) => set(f, x, c)} />))}</div></Card>;
+          const wide = show.some((f) => f.type === 'table'); return <section key={name} className={cx('card grid gap-x-8 gap-y-3 p-4 sm:p-5', !wide && 'xl:grid-cols-[200px_minmax(0,820px)]')}><h2 className="text-[15.5px] font-bold">{name || (groupSections(fields).length > 1 ? 'More details' : 'Details')}</h2><div className="grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2">{show.map((f) => (f.readOnly ? (f.type === 'table' || (!isNum(f) && !doc) ? null : <div key={f.key} className="min-w-0"><span className="mb-1 block font-semibold text-ink-2">{f.label}</span><span className="flex min-h-[38px] items-center"><FieldValue f={f} v={shown[f.key]} compact /></span></div>) : <FormField key={f.key} f={f} value={f.type === 'table' ? shown[f.key] : v[f.key]} doc={v} errors={errors} onChange={(x, c) => set(f, x, c)} />))}</div></section>;
         })}
       </div>
-      <div className="sticky bottom-0 z-20 -mx-4 mt-5 flex flex-wrap items-center gap-2 border-t bg-bg px-4 py-3 max-lg:bottom-[calc(60px+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6">
+      <div className="sticky bottom-0 z-20 -mx-4 mt-5 flex flex-wrap items-center gap-2 border-t bg-surface px-4 py-3 max-lg:bottom-[calc(60px+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6">
         {headline && <span className="mr-auto"><span className="text-ink-2">{headline.label} </span><b className="num text-base"><FieldValue f={headline} v={shown[headline.key]} /></b></span>}
         <span className="ml-auto flex flex-wrap gap-2"><Button onClick={() => { dirty.current = false; router.back(); }}>Cancel</Button><Button type="submit" kind={canSubmit ? undefined : 'primary'} busy={busy === 'save'} disabled={!!busy}>{client ? 'Send' : canSubmit ? 'Save draft' : 'Save'}</Button>{canSubmit && <Button kind="primary" busy={busy === 'submit'} disabled={!!busy} onClick={() => save('submit')}>Save & submit</Button>}</span>
       </div>
