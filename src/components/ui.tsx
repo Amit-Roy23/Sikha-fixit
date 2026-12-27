@@ -38,7 +38,7 @@ export function PageHead({ title, sub, children, back }: { title: ReactNode; sub
     <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 max-w-3xl">
         {back && <Link href={back.href} className="mb-1 inline-flex items-center gap-1 text-[13px] text-ink-2 hover:text-ink"><ChevronLeft size={15} />{back.label}</Link>}
-        <h1 className="text-[23px] leading-tight font-bold tracking-[-.01em]">{title}</h1>
+        <h1 className="text-[25px] leading-tight font-bold tracking-[-.01em]">{title}</h1>
         {sub && <p className="mt-1 text-ink-2">{sub}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
@@ -54,7 +54,7 @@ export function Card({ title, action, children, className = '', pad = true }: { 
   );
 }
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
-  return <div className="flex flex-col items-center px-6 py-12 text-center"><Inbox size={28} className="mb-3 text-ink-3" strokeWidth={1.5} /><p className="font-semibold">{title}</p>{children && <p className="mt-1 max-w-md text-ink-2">{children}</p>}{action && <div className="mt-4">{action}</div>}</div>;
+  return <div className="flex flex-col items-center px-6 py-12 text-center"><span className="mb-3 flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand"><Inbox size={26} strokeWidth={1.6} /></span><p className="font-semibold">{title}</p>{children && <p className="mt-1 max-w-md text-ink-2">{children}</p>}{action && <div className="mt-4">{action}</div>}</div>;
 }
 export function ErrorNote({ error, retry }: { error?: { message: string } | string | null; retry?: () => void }) {
   if (!error) return null;
@@ -91,12 +91,12 @@ export function Menu({ button, children, align = 'right', className = 'w-60', la
     </div>
   );
 }
-export const menuItem = 'flex min-h-9 w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left font-medium hover:bg-sunken';
+export const menuItem = 'flex min-h-9 w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left font-medium hover:bg-brand-soft';
 
 export function Tabs({ tabs, value, onChange }: { tabs: { key: string; label: string; count?: number }[]; value: string; onChange: (k: string) => void }) {
   return (
     <div role="tablist" className="scroll-x mb-4 flex gap-5 border-b">
-      {tabs.map((t) => <button key={t.key} role="tab" type="button" aria-selected={value === t.key} onClick={() => onChange(t.key)} className={cx('-mb-px flex min-h-11 items-center gap-1.5 border-b-2 font-semibold whitespace-nowrap', value === t.key ? 'border-brand text-ink' : 'border-transparent text-ink-2 hover:text-ink')}>{t.label}{t.count !== undefined && <span className="num text-[12.5px] font-medium text-ink-3">{t.count}</span>}</button>)}
+      {tabs.map((t) => <button key={t.key} role="tab" type="button" aria-selected={value === t.key} onClick={() => onChange(t.key)} className={cx('-mb-px flex min-h-11 items-center gap-1.5 border-b-2 font-semibold whitespace-nowrap', value === t.key ? 'border-brand text-brand' : 'border-transparent text-ink-2 hover:text-ink')}>{t.label}{t.count !== undefined && <span className="num text-[12.5px] font-medium text-ink-3">{t.count}</span>}</button>)}
     </div>
   );
 }
@@ -113,6 +113,6 @@ export function Meter({ value, plan, tone = 'var(--s1)' }: { value: number; plan
   const v = Math.min(100, Math.max(0, value || 0));
   return <span role="img" aria-label={`${v}%${plan !== undefined ? `, planned ${plan}%` : ''}`} className="relative block h-2 w-full rounded-full bg-sunken"><i className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${v}%`, background: tone }} />{plan !== undefined && <i className="absolute -inset-y-0.5 w-0.5 bg-ink" style={{ left: `calc(${Math.min(100, plan)}% - 1px)` }} />}</span>;
 }
-export const Table = ({ head, children, className = '' }: { head: ReactNode; children: ReactNode; className?: string }) => <div className="scroll-x"><table className={cx('w-full border-collapse', className)}><thead><tr className="border-b">{head}</tr></thead><tbody>{children}</tbody></table></div>;
+export const Table = ({ head, children, className = '' }: { head: ReactNode; children: ReactNode; className?: string }) => <div className="scroll-x"><table className={cx('w-full border-collapse', className)}><thead><tr className="thead border-b">{head}</tr></thead><tbody>{children}</tbody></table></div>;
 export const Th = ({ children, r }: { children?: ReactNode; r?: boolean }) => <th scope="col" className={cx('th px-4 py-2', r && '!text-right')}>{children}</th>;
 export const Td = ({ children, r, className = '' }: { children?: ReactNode; r?: boolean; className?: string }) => <td className={cx('px-4 py-2.5 align-top', r && 'num text-right', className)}>{children}</td>;

@@ -22,10 +22,10 @@ export function DemoLogin({ ready }: { ready: boolean }) {
   const enter = async (role: string) => { setBusy(role); setErr(''); try { await api('demo', { role }); await clearCaches().catch(() => {}); location.href = '/dashboard'; } catch (e) { setErr((e as ApiError).message); setBusy(''); } };
   if (!done) return <Gate><h1 className="text-[26px] font-bold">Preparing the demo</h1><p className="mt-2 mb-5 text-ink-2">Loading sample clients, projects, stock and contracts. This happens only once and takes about a minute.</p>{err ? <div className="space-y-3"><ErrorNote error={err} /><Button kind="primary" onClick={() => prepare(() => true)}>Try again</Button></div> : <div role="status" aria-label={`${Math.round(pct)}% ready`}><Meter value={Math.max(4, pct)} tone="var(--brand)" /></div>}</Gate>;
   return (
-    <Gate>
+    <Gate wide>
       <h1 className="text-[26px] font-bold tracking-[-.01em]">Demo sign in</h1><p className="mt-1 text-ink-2">Choose a role to see the system as that person. No password is needed. All data here is sample data.</p>
       {err && <div className="mt-4"><ErrorNote error={err} /></div>}
-      {GROUPS.map(([g, rows]) => <section key={g} className="mt-5"><h2 className="mb-1.5 font-bold">{g}</h2><ul className="card overflow-hidden">{rows.map(([r, d]) => <li key={r} className="border-b last:border-0"><button type="button" disabled={!!busy} onClick={() => enter(r)} className="flex min-h-13 w-full items-center gap-3 px-4 py-2 text-left hover:bg-sunken disabled:opacity-60"><span className="flex-1"><span className="block font-semibold">{roleLabel(r)}</span><span className="block text-[13px] text-ink-2">{d}</span></span>{busy === r ? <Spinner /> : <ChevronRight size={17} className="text-ink-3" />}</button></li>)}</ul></section>)}
+      {GROUPS.map(([g, rows]) => <section key={g} className="mt-5"><h2 className="mb-1.5 font-bold">{g}</h2><ul className="grid gap-2 sm:grid-cols-2">{rows.map(([r, d]) => <li key={r}><button type="button" disabled={!!busy} onClick={() => enter(r)} className="card flex h-full min-h-13 w-full items-center gap-3 px-3.5 py-2 text-left hover:border-brand hover:bg-brand-soft disabled:opacity-60"><span className="flex-1"><span className="block font-semibold">{roleLabel(r)}</span><span className="block text-[13px] text-ink-2">{d}</span></span>{busy === r ? <Spinner /> : <ChevronRight size={17} className="text-ink-3" />}</button></li>)}</ul></section>)}
     </Gate>
   );
 }

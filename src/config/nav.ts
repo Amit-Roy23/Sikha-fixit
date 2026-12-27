@@ -24,6 +24,11 @@ export const NAV: NavGroup[] = [
   { key: 'reports', label: 'Reports', icon: 'ChartColumn', items: [s('Report catalogue', '/reports', 'director bd estimator pm purchase store hr accounts amc auditor'), s('Export history', '/reports/exports', 'director bd estimator pm purchase store hr accounts amc auditor')] },
   { key: 'admin', label: 'Administration', icon: 'Settings', items: [e('users', 'Users'), s('Roles', '/admin/roles', ''), s('Permission matrix', '/admin/permissions', ''), s('Company & masters', '/admin/settings', ''), e('approvalRules', 'Approval rules'), s('Integrations', '/admin/integrations', ''), s('Audit log', '/admin/audit', 'director'), s('Backup & system', '/admin/system', '')] },
 ];
+/** Records people create most, offered on every page. */
+export const QUICK: { entity: string; label: string; icon: string }[] = [
+  { entity: 'leads', label: 'New lead', icon: 'Target' }, { entity: 'dprs', label: 'Daily report', icon: 'HardHat' }, { entity: 'measurements', label: 'Measurement', icon: 'Ruler' }, { entity: 'materialRequests', label: 'Material request', icon: 'ShoppingCart' },
+  { entity: 'tickets', label: 'Log complaint', icon: 'TicketCheck' }, { entity: 'workOrders', label: 'Work order', icon: 'Wrench' }, { entity: 'expenses', label: 'Expense claim', icon: 'IndianRupee' }, { entity: 'leaves', label: 'Leave request', icon: 'IdCard' },
+];
 /** The client portal has its own short menu. */
 export const CLIENT_NAV: NavGroup[] = [
   { key: 'home', label: 'Client portal', icon: 'House', items: [s('Home', '/dashboard', 'client'), e('tickets', 'My complaints'), e('workOrders', 'Service visits'), e('amcs', 'AMC contracts'), e('assets', 'My equipment'), e('properties', 'My properties'), e('invoices', 'Invoices'), e('documents', 'Documents'), s('Notifications', '/alerts', 'client', { badge: 'unread' })] },

@@ -19,7 +19,7 @@ const see = (ctx: Ctx, k: string) => can(ctx.user.role, ctx.settings, must(k), '
 const scoped = async (ctx: Ctx, k: string, f: Doc) => ({ $and: [f, await scopeFilter(ctx, must(k))] });
 const count = async (ctx: Ctx, k: string, f: Doc) => c(ctx, k).countDocuments(await scoped(ctx, k, f));
 const total = async (ctx: Ctx, k: string, f: Doc, field: string) => r2((await c(ctx, k).aggregate([{ $match: await scoped(ctx, k, f) }, { $group: { _id: null, v: { $sum: `$${field}` } } }]).toArray())[0]?.v ?? 0);
-const titleOf = (e: Entity, d: Doc) => { const f = e.fields.find((x) => x.key === e.title); return f?.type === 'date' ? fmtDate(d[e.title]) : String(d[e.title] ?? d.no); };
+const titleOf = (e: Entity, d: Doc) => { const f = e.fields.find((x) => x.key === e.title); return f?.type === 'date' ? `${e.label}, ${fmtDate(d[e.title])}` : String(d[e.title] ?? d.no); };
 type Get = (ctx: Ctx, q: Record<string, string>) => Promise<unknown>;
 type Post = (ctx: Ctx, b: Doc) => Promise<unknown>;
 
